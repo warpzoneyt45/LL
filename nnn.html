@@ -1,0 +1,605 @@
+<!doctype html>
+<html lang="en" class="h-full" style="height:100%">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Avinash Ekhande — Portfolio</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{height:100%;scroll-behavior:smooth}
+body{height:100%;font-family:'Inter',sans-serif;color:#0f172a;background:#f8fafc;overflow-x:hidden;overflow-y:auto;-webkit-font-smoothing:antialiased}
+
+/* === CUSTOM SCROLLBAR === */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(37,99,235,.2);border-radius:3px}
+
+/* === FLOATING BLOBS === */
+.blob-container{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:hidden}
+.blob{position:absolute;border-radius:50%;filter:blur(80px);opacity:.35;animation:blobFloat 20s ease-in-out infinite}
+.blob-1{width:500px;height:500px;background:linear-gradient(135deg,#bfdbfe,#dbeafe);top:-10%;left:-5%;animation-delay:0s}
+.blob-2{width:400px;height:400px;background:linear-gradient(135deg,#fef3c7,#fde68a);top:40%;right:-8%;animation-delay:-7s}
+.blob-3{width:350px;height:350px;background:linear-gradient(135deg,#e0e7ff,#c7d2fe);bottom:-5%;left:30%;animation-delay:-14s}
+@keyframes blobFloat{0%,100%{transform:translate(0,0) scale(1)}25%{transform:translate(30px,-40px) scale(1.05)}50%{transform:translate(-20px,30px) scale(.95)}75%{transform:translate(40px,20px) scale(1.03)}}
+
+/* === NAVBAR === */
+.nav{position:fixed;top:0;left:0;width:100%;z-index:1000;padding:16px 0;transition:all .4s cubic-bezier(.4,0,.2,1)}
+.nav.scrolled{background:rgba(255,255,255,.72);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);box-shadow:0 1px 3px rgba(0,0,0,.04),0 8px 30px rgba(0,0,0,.04)}
+.nav-inner{max-width:1200px;margin:0 auto;padding:0 32px;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;color:#0f172a;text-decoration:none;letter-spacing:-.5px}
+.nav-logo span{color:#2563eb}
+.nav-links{display:flex;gap:32px;list-style:none}
+.nav-links a{text-decoration:none;color:#64748b;font-size:14px;font-weight:500;transition:color .3s;position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:2px;background:linear-gradient(90deg,#2563eb,#0ea5e9);border-radius:1px;transition:width .3s cubic-bezier(.4,0,.2,1)}
+.nav-links a:hover{color:#0f172a}
+.nav-links a:hover::after{width:100%}
+.nav-cta{padding:10px 24px;background:linear-gradient(135deg,#2563eb,#0ea5e9);color:#fff;border:none;border-radius:50px;font-size:13px;font-weight:600;cursor:pointer;transition:all .3s cubic-bezier(.4,0,.2,1);text-decoration:none;letter-spacing:.3px}
+.nav-cta:hover{transform:translateY(-1px);box-shadow:0 8px 25px rgba(37,99,235,.3)}
+.nav-cta:active{transform:translateY(0) scale(.98)}
+
+/* === HERO === */
+.hero{position:relative;z-index:1;padding:160px 32px 100px;max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;min-height:90%}
+.hero-left{position:relative}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;padding:8px 18px;background:rgba(37,99,235,.06);border:1px solid rgba(37,99,235,.12);border-radius:50px;font-size:13px;color:#2563eb;font-weight:500;margin-bottom:28px;opacity:0;animation:fadeSlideUp .8s .2s cubic-bezier(.16,1,.3,1) forwards}
+.hero-badge::before{content:'';width:6px;height:6px;background:#2563eb;border-radius:50%;animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.3)}}
+.hero-name{font-family:'Cormorant Garamond',serif;font-size:clamp(48px,6vw,76px);font-weight:700;line-height:1.05;letter-spacing:-2px;color:#0f172a;margin-bottom:20px}
+.hero-name .line{display:block;opacity:0;transform:translateY(40px) rotateX(10deg);animation:heroReveal .9s cubic-bezier(.16,1,.3,1) forwards}
+.hero-name .line:nth-child(1){animation-delay:.3s}
+.hero-name .line:nth-child(2){animation-delay:.45s}
+.hero-role{font-size:18px;color:#64748b;line-height:1.7;margin-bottom:36px;max-width:480px;opacity:0;animation:fadeSlideUp .8s .7s cubic-bezier(.16,1,.3,1) forwards}
+@keyframes heroReveal{to{opacity:1;transform:translateY(0) rotateX(0)}}
+@keyframes fadeSlideUp{to{opacity:1;transform:translateY(0)}}
+.hero-buttons{display:flex;gap:16px;flex-wrap:wrap;opacity:0;transform:translateY(20px);animation:fadeSlideUp .8s .9s cubic-bezier(.16,1,.3,1) forwards}
+.btn-primary{padding:16px 36px;background:linear-gradient(135deg,#2563eb,#1d4ed8);color:#fff;border:none;border-radius:16px;font-size:15px;font-weight:600;cursor:pointer;transition:all .4s cubic-bezier(.4,0,.2,1);position:relative;overflow:hidden}
+.btn-primary::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.15),transparent);transition:left .5s}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 12px 35px rgba(37,99,235,.35)}
+.btn-primary:hover::before{left:100%}
+.btn-primary:active{transform:translateY(-1px) scale(.97)}
+.btn-secondary{padding:16px 36px;background:rgba(255,255,255,.8);color:#0f172a;border:1.5px solid rgba(0,0,0,.08);border-radius:16px;font-size:15px;font-weight:600;cursor:pointer;transition:all .4s cubic-bezier(.4,0,.2,1);backdrop-filter:blur(10px)}
+.btn-secondary:hover{transform:translateY(-3px);box-shadow:0 8px 25px rgba(0,0,0,.08);border-color:rgba(37,99,235,.2)}
+.btn-secondary:active{transform:translateY(-1px) scale(.97)}
+
+/* === HERO CARD === */
+.hero-card{position:relative;opacity:0;transform:translateY(40px) perspective(800px) rotateY(-5deg);animation:cardReveal 1s 1s cubic-bezier(.16,1,.3,1) forwards}
+@keyframes cardReveal{to{opacity:1;transform:translateY(0) perspective(800px) rotateY(0)}}
+.profile-card{background:rgba(255,255,255,.7);backdrop-filter:blur(30px);-webkit-backdrop-filter:blur(30px);border-radius:28px;padding:40px;border:1px solid rgba(255,255,255,.8);box-shadow:0 4px 6px rgba(0,0,0,.02),0 20px 60px rgba(0,0,0,.06);transition:transform .5s cubic-bezier(.4,0,.2,1),box-shadow .5s}
+.profile-card:hover{transform:translateY(-8px) rotateX(2deg);box-shadow:0 30px 80px rgba(0,0,0,.1)}
+.profile-avatar{width:100px;height:100px;border-radius:24px;background:linear-gradient(135deg,#2563eb,#0ea5e9);display:flex;align-items:center;justify-content:center;margin-bottom:24px;font-family:'Cormorant Garamond',serif;font-size:38px;font-weight:700;color:#fff;box-shadow:0 8px 25px rgba(37,99,235,.25)}
+.profile-card h3{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:700;margin-bottom:6px}
+.profile-card .subtitle{color:#64748b;font-size:14px;margin-bottom:28px}
+.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.stat-item{background:rgba(248,250,252,.8);border-radius:16px;padding:20px;text-align:center;border:1px solid rgba(0,0,0,.03);transition:all .3s cubic-bezier(.4,0,.2,1)}
+.stat-item:hover{background:#fff;transform:translateY(-2px);box-shadow:0 4px 15px rgba(0,0,0,.05)}
+.stat-num{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:700;color:#2563eb;line-height:1}
+.stat-label{font-size:11px;color:#94a3b8;margin-top:6px;font-weight:500;text-transform:uppercase;letter-spacing:.5px}
+
+/* === SECTIONS === */
+.section{position:relative;z-index:1;padding:100px 32px;max-width:1200px;margin:0 auto}
+.section-tag{display:inline-block;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:2px;color:#2563eb;margin-bottom:16px;position:relative;padding-left:32px}
+.section-tag::before{content:'';position:absolute;left:0;top:50%;width:20px;height:2px;background:linear-gradient(90deg,#2563eb,#0ea5e9);border-radius:1px}
+.section-title{font-family:'Cormorant Garamond',serif;font-size:clamp(36px,4vw,52px);font-weight:700;line-height:1.15;letter-spacing:-1.5px;margin-bottom:20px}
+.section-desc{color:#64748b;font-size:17px;line-height:1.8;max-width:600px}
+.divider{height:1px;background:linear-gradient(90deg,transparent,rgba(37,99,235,.15),transparent);margin:0 auto;max-width:800px}
+
+/* === REVEAL ANIMATION === */
+.reveal{opacity:0;transform:translateY(50px);transition:all .8s cubic-bezier(.16,1,.3,1)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-delay-1{transition-delay:.1s}
+.reveal-delay-2{transition-delay:.2s}
+.reveal-delay-3{transition-delay:.3s}
+.reveal-delay-4{transition-delay:.4s}
+
+/* === ABOUT === */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;margin-top:48px;align-items:center}
+.about-visual{position:relative;height:380px;border-radius:28px;overflow:hidden}
+.about-visual-bg{width:100%;height:100%;background:linear-gradient(135deg,#eff6ff,#dbeafe,#bfdbfe);border-radius:28px;position:relative}
+.about-visual-bg::after{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%232563eb' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")}
+.about-float{position:absolute;background:rgba(255,255,255,.85);backdrop-filter:blur(15px);border-radius:16px;padding:16px 20px;border:1px solid rgba(255,255,255,.9);box-shadow:0 8px 30px rgba(0,0,0,.06);display:flex;align-items:center;gap:12px;font-size:14px;font-weight:500}
+.about-float-icon{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:18px}
+.af-1{top:30px;left:20px;animation:float 6s ease-in-out infinite}
+.af-2{top:50%;right:20px;animation:float 6s ease-in-out infinite;animation-delay:-2s}
+.af-3{bottom:30px;left:40px;animation:float 6s ease-in-out infinite;animation-delay:-4s}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+
+/* === SKILLS === */
+.skills-wrap{display:flex;flex-wrap:wrap;gap:12px;margin-top:40px}
+.skill-chip{padding:12px 24px;background:rgba(255,255,255,.8);backdrop-filter:blur(10px);border:1px solid rgba(0,0,0,.05);border-radius:50px;font-size:14px;font-weight:500;color:#334155;transition:all .4s cubic-bezier(.4,0,.2,1);cursor:default}
+.skill-chip:hover{background:linear-gradient(135deg,#2563eb,#0ea5e9);color:#fff;transform:translateY(-3px);box-shadow:0 8px 25px rgba(37,99,235,.2);border-color:transparent}
+
+/* === TIMELINE === */
+.timeline{margin-top:48px;position:relative;padding-left:40px}
+.timeline::before{content:'';position:absolute;left:14px;top:0;bottom:0;width:2px;background:linear-gradient(180deg,#2563eb,#0ea5e9,transparent);border-radius:1px}
+.timeline-item{position:relative;margin-bottom:40px}
+.timeline-dot{position:absolute;left:-34px;top:6px;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid #2563eb;box-shadow:0 0 0 4px rgba(37,99,235,.1);transition:all .3s}
+.timeline-item:hover .timeline-dot{background:#2563eb;box-shadow:0 0 0 8px rgba(37,99,235,.15)}
+.timeline-card{background:rgba(255,255,255,.7);backdrop-filter:blur(20px);border-radius:20px;padding:28px;border:1px solid rgba(0,0,0,.04);box-shadow:0 2px 8px rgba(0,0,0,.02);transition:all .4s cubic-bezier(.4,0,.2,1)}
+.timeline-card:hover{transform:translateX(8px);box-shadow:0 12px 40px rgba(0,0,0,.06)}
+.timeline-year{font-size:12px;font-weight:600;color:#2563eb;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px}
+.timeline-card h4{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;margin-bottom:4px}
+.timeline-card .org{color:#64748b;font-size:14px;margin-bottom:10px}
+.timeline-card p{color:#64748b;font-size:14px;line-height:1.7}
+
+/* === PROJECTS === */
+.projects-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:48px}
+.project-card{background:rgba(255,255,255,.7);backdrop-filter:blur(20px);border-radius:24px;overflow:hidden;border:1px solid rgba(0,0,0,.04);box-shadow:0 2px 8px rgba(0,0,0,.02);transition:all .5s cubic-bezier(.4,0,.2,1);cursor:default}
+.project-card:hover{transform:translateY(-8px);box-shadow:0 20px 60px rgba(0,0,0,.08)}
+.project-card:hover .project-visual{transform:scale(1.03)}
+.project-visual{height:180px;transition:transform .5s cubic-bezier(.4,0,.2,1)}
+.pv-1{background:linear-gradient(135deg,#dbeafe,#bfdbfe,#93c5fd)}
+.pv-2{background:linear-gradient(135deg,#fef3c7,#fde68a,#fcd34d)}
+.pv-3{background:linear-gradient(135deg,#d1fae5,#a7f3d0,#6ee7b7)}
+.project-visual-inner{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:48px;position:relative}
+.project-visual svg{opacity:.3}
+.project-body{padding:28px}
+.project-body h4{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;margin-bottom:8px}
+.project-body p{color:#64748b;font-size:14px;line-height:1.7;margin-bottom:16px}
+.project-tag{display:inline-block;padding:5px 14px;background:rgba(37,99,235,.06);color:#2563eb;border-radius:50px;font-size:11px;font-weight:600;margin-right:6px}
+
+/* === CONTACT === */
+.contact-wrap{display:grid;grid-template-columns:1fr 1fr;gap:60px;margin-top:48px;align-items:start}
+.contact-info-card{background:linear-gradient(135deg,#1e3a5f,#0f172a);border-radius:28px;padding:48px;color:#fff;position:relative;overflow:hidden}
+.contact-info-card::before{content:'';position:absolute;top:-50%;right:-30%;width:300px;height:300px;background:radial-gradient(circle,rgba(37,99,235,.3),transparent);border-radius:50%}
+.contact-info-card h3{font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:700;margin-bottom:12px;position:relative}
+.contact-info-card>p{color:rgba(255,255,255,.6);font-size:15px;line-height:1.7;margin-bottom:32px;position:relative}
+.contact-item{display:flex;align-items:center;gap:16px;margin-bottom:20px;position:relative}
+.contact-icon{width:44px;height:44px;border-radius:14px;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.contact-item-text .clabel{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:rgba(255,255,255,.4);margin-bottom:2px}
+.contact-item-text .cvalue{font-size:15px;color:#fff}
+.contact-form{display:flex;flex-direction:column;gap:20px}
+.form-group label{display:block;font-size:13px;font-weight:600;color:#334155;margin-bottom:8px}
+.form-group input,.form-group textarea{width:100%;padding:16px 20px;background:rgba(255,255,255,.8);backdrop-filter:blur(10px);border:1.5px solid rgba(0,0,0,.06);border-radius:16px;font-size:15px;font-family:'Inter',sans-serif;color:#0f172a;transition:all .3s;outline:none}
+.form-group input:focus,.form-group textarea:focus{border-color:#2563eb;box-shadow:0 0 0 4px rgba(37,99,235,.08)}
+.form-group textarea{resize:vertical;min-height:120px}
+.form-submit{padding:18px 40px;background:linear-gradient(135deg,#2563eb,#1d4ed8);color:#fff;border:none;border-radius:16px;font-size:15px;font-weight:600;cursor:pointer;transition:all .4s cubic-bezier(.4,0,.2,1);width:100%;font-family:'Inter',sans-serif}
+.form-submit:hover{transform:translateY(-2px);box-shadow:0 12px 35px rgba(37,99,235,.3)}
+.form-submit:active{transform:translateY(0) scale(.98)}
+
+/* === FOOTER === */
+.footer{position:relative;z-index:1;text-align:center;padding:60px 32px 40px;border-top:1px solid rgba(0,0,0,.04)}
+.footer-logo{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:700;margin-bottom:8px}
+.footer-logo span{color:#2563eb}
+.footer p{color:#94a3b8;font-size:13px}
+
+/* === MOBILE === */
+.mobile-toggle{display:none;background:none;border:none;cursor:pointer;padding:8px}
+.mobile-toggle span{display:block;width:22px;height:2px;background:#0f172a;margin:5px 0;border-radius:2px;transition:all .3s}
+@media(max-width:900px){
+.nav-links,.nav-cta-wrap{display:none}
+.mobile-toggle{display:block}
+.hero{grid-template-columns:1fr;padding:140px 24px 60px;min-height:auto}
+.hero-card{order:-1}
+.about-grid{grid-template-columns:1fr}
+.about-visual{height:260px}
+.projects-grid{grid-template-columns:1fr}
+.contact-wrap{grid-template-columns:1fr}
+.stats-grid{grid-template-columns:1fr 1fr}
+.section{padding:60px 24px}
+}
+
+/* Toast */
+.toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%) translateY(80px);background:#0f172a;color:#fff;padding:16px 28px;border-radius:16px;font-size:14px;font-weight:500;z-index:9999;opacity:0;transition:all .4s cubic-bezier(.16,1,.3,1);pointer-events:none}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* 3D tilt */
+.tilt-card{transition:transform .15s ease-out}
+</style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js" type="text/javascript"></script>
+  <script src="https://cdn.tailwindcss.com/3.4.17" type="text/javascript"></script>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body style="height:100%">
+  <div class="blob-container">
+   <div class="blob blob-1"></div>
+   <div class="blob blob-2"></div>
+   <div class="blob blob-3"></div>
+  </div><!-- NAVBAR -->
+  <nav class="nav" id="navbar">
+   <div class="nav-inner"><a href="#" class="nav-logo" id="navLogo">A<span>.</span>E</a>
+    <ul class="nav-links">
+     <li><a href="#about">About</a></li>
+     <li><a href="#skills">Skills</a></li>
+     <li><a href="#experience">Experience</a></li>
+     <li><a href="#projects">Impact</a></li>
+     <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-cta-wrap">
+     <a href="#contact" class="nav-cta">Get in Touch</a>
+    </div><button class="mobile-toggle" id="mobileToggle" aria-label="Menu"><span></span><span></span><span></span></button>
+   </div>
+  </nav><!-- HERO -->
+  <header class="hero" id="heroSection">
+   <div class="hero-left">
+    <div class="hero-badge">
+     🌾 Open to Collaborations
+    </div>
+    <h1 class="hero-name" id="heroName"><span class="line">Avinash</span> <span class="line">Ekhande</span></h1>
+    <p class="hero-role" id="heroRole">Senior Rural Development Professional — Tribal Livelihoods | FPO Specialist | NRM Expert</p>
+    <div class="hero-buttons"><button class="btn-primary" onclick="document.getElementById('projects').scrollIntoView({behavior:'smooth'})">View My Impact</button> <button class="btn-secondary" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Let's Connect</button>
+    </div>
+   </div>
+   <div class="hero-card">
+    <div class="profile-card tilt-card" id="profileCard">
+     <div class="profile-avatar" id="profileAvatar">
+      AE
+     </div>
+     <h3 id="cardName">Avinash Ekhande</h3>
+     <p class="subtitle" id="cardRole">Senior Rural Development Professional</p>
+     <div class="stats-grid">
+      <div class="stat-item">
+       <div class="stat-num">
+        15+
+       </div>
+       <div class="stat-label">
+        Years Exp.
+       </div>
+      </div>
+      <div class="stat-item">
+       <div class="stat-num">
+        200+
+       </div>
+       <div class="stat-label">
+        FPOs Mentored
+       </div>
+      </div>
+      <div class="stat-item">
+       <div class="stat-num">
+        ₹12Cr
+       </div>
+       <div class="stat-label">
+        Portfolio
+       </div>
+      </div>
+      <div class="stat-item">
+       <div class="stat-num">
+        50+
+       </div>
+       <div class="stat-label">
+        Districts
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </header>
+  <div class="divider"></div><!-- ABOUT -->
+  <section class="section" id="about">
+   <div class="reveal"><span class="section-tag">About</span>
+    <h2 class="section-title" id="aboutTitle">Empowering Rural<br>
+     Communities</h2>
+    <div class="about-grid">
+     <div>
+      <p class="section-desc" id="aboutText">With over 15 years of grassroots experience in tribal livelihoods, Farmer Producer Organizations, and natural resource management across rural Maharashtra, I bridge the gap between policy frameworks and on-ground impact. My work has directly touched 200+ FPOs and facilitated over ₹12 crore in sustainable development portfolios.</p>
+     </div>
+     <div class="about-visual">
+      <div class="about-visual-bg"></div>
+      <div class="about-float af-1">
+       <div class="about-float-icon" style="background:rgba(37,99,235,.1);color:#2563eb">
+        🌱
+       </div> NRM Specialist
+      </div>
+      <div class="about-float af-2">
+       <div class="about-float-icon" style="background:rgba(234,179,8,.1);color:#d4af37">
+        📊
+       </div> FPO Strategy
+      </div>
+      <div class="about-float af-3">
+       <div class="about-float-icon" style="background:rgba(16,185,129,.1);color:#10b981">
+        🤝
+       </div> Community Leader
+      </div>
+     </div>
+    </div>
+   </div>
+  </section>
+  <div class="divider"></div><!-- SKILLS -->
+  <section class="section" id="skills">
+   <div class="reveal"><span class="section-tag">Expertise</span>
+    <h2 class="section-title">Core Competencies</h2>
+    <div class="skills-wrap"><span class="skill-chip">Tribal Livelihood Programs</span> <span class="skill-chip">FPO Formation &amp; Mentoring</span> <span class="skill-chip">Natural Resource Management</span> <span class="skill-chip">Watershed Development</span> <span class="skill-chip">Community Mobilization</span> <span class="skill-chip">Agricultural Value Chains</span> <span class="skill-chip">Project Management</span> <span class="skill-chip">Stakeholder Engagement</span> <span class="skill-chip">MGNREGA Implementation</span> <span class="skill-chip">Monitoring &amp; Evaluation</span> <span class="skill-chip">Capacity Building</span> <span class="skill-chip">Policy Advocacy</span>
+    </div>
+   </div>
+  </section>
+  <div class="divider"></div><!-- EXPERIENCE -->
+  <section class="section" id="experience">
+   <div class="reveal"><span class="section-tag">Journey</span>
+    <h2 class="section-title">Professional Experience</h2>
+    <div class="timeline">
+     <div class="timeline-item reveal reveal-delay-1">
+      <div class="timeline-dot"></div>
+      <div class="timeline-card">
+       <div class="timeline-year">
+        2019 — Present
+       </div>
+       <h4>Senior Development Professional</h4>
+       <div class="org">
+        Rural Livelihood Mission, Maharashtra
+       </div>
+       <p>Leading FPO mentoring programs across 50+ districts with ₹12Cr portfolio management and tribal welfare integration.</p>
+      </div>
+     </div>
+     <div class="timeline-item reveal reveal-delay-2">
+      <div class="timeline-dot"></div>
+      <div class="timeline-card">
+       <div class="timeline-year">
+        2014 — 2019
+       </div>
+       <h4>NRM &amp; Watershed Specialist</h4>
+       <div class="org">
+        District Rural Development Agency
+       </div>
+       <p>Designed and implemented watershed programs improving water security for 100+ tribal villages in Western Ghats region.</p>
+      </div>
+     </div>
+     <div class="timeline-item reveal reveal-delay-3">
+      <div class="timeline-dot"></div>
+      <div class="timeline-card">
+       <div class="timeline-year">
+        2009 — 2014
+       </div>
+       <h4>Community Development Officer</h4>
+       <div class="org">
+        Tribal Development Department
+       </div>
+       <p>Pioneered community-based livelihood models for tribal communities, mobilizing grassroots participation and self-governance.</p>
+      </div>
+     </div>
+    </div>
+   </div>
+  </section>
+  <div class="divider"></div><!-- PROJECTS -->
+  <section class="section" id="projects">
+   <div class="reveal"><span class="section-tag">Impact</span>
+    <h2 class="section-title">Key Initiatives</h2>
+    <div class="projects-grid">
+     <div class="project-card reveal reveal-delay-1 tilt-card">
+      <div class="project-visual pv-1">
+       <div class="project-visual-inner">
+        <svg width="80" height="80" viewbox="0 0 80 80" fill="none">
+         <circle cx="40" cy="40" r="30" stroke="#2563eb" stroke-width="2" /><path d="M30 45 L40 30 L50 45" stroke="#2563eb" stroke-width="2" fill="none" /><line x1="40" y1="30" x2="40" y2="55" stroke="#2563eb" stroke-width="2" />
+        </svg>
+       </div>
+      </div>
+      <div class="project-body">
+       <h4>FPO Acceleration Program</h4>
+       <p>Mentored 200+ Farmer Producer Organizations across Maharashtra enabling market access and financial independence.</p><span class="project-tag">FPO</span><span class="project-tag">Agriculture</span>
+      </div>
+     </div>
+     <div class="project-card reveal reveal-delay-2 tilt-card">
+      <div class="project-visual pv-2">
+       <div class="project-visual-inner">
+        <svg width="80" height="80" viewbox="0 0 80 80" fill="none">
+         <rect x="20" y="25" width="40" height="30" rx="4" stroke="#b45309" stroke-width="2" fill="none" /><path d="M20 35 L40 45 L60 35" stroke="#b45309" stroke-width="2" fill="none" />
+        </svg>
+       </div>
+      </div>
+      <div class="project-body">
+       <h4>Tribal Livelihood Enhancement</h4>
+       <p>Designed sustainable livelihood models for tribal communities integrating traditional knowledge with modern practices.</p><span class="project-tag">Tribal</span><span class="project-tag">Livelihoods</span>
+      </div>
+     </div>
+     <div class="project-card reveal reveal-delay-3 tilt-card">
+      <div class="project-visual pv-3">
+       <div class="project-visual-inner">
+        <svg width="80" height="80" viewbox="0 0 80 80" fill="none">
+         <path d="M25 55 Q40 20 55 55" stroke="#059669" stroke-width="2" fill="none" /><circle cx="40" cy="35" r="8" stroke="#059669" stroke-width="2" fill="none" />
+        </svg>
+       </div>
+      </div>
+      <div class="project-body">
+       <h4>Watershed &amp; NRM Projects</h4>
+       <p>Implemented comprehensive watershed programs improving water tables and agricultural productivity in rain-shadow regions.</p><span class="project-tag">NRM</span><span class="project-tag">Water</span>
+      </div>
+     </div>
+    </div>
+   </div>
+  </section>
+  <div class="divider"></div><!-- CONTACT -->
+  <section class="section" id="contact">
+   <div class="reveal"><span class="section-tag">Connect</span>
+    <h2 class="section-title">Let's Work Together</h2>
+    <div class="contact-wrap">
+     <div class="contact-info-card">
+      <h3>Get in Touch</h3>
+      <p>Open for consultancy, partnerships, and collaborative development projects across rural India.</p>
+      <div class="contact-item">
+       <div class="contact-icon">
+        <svg width="20" height="20" viewbox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2">
+         <rect x="2" y="4" width="20" height="16" rx="2" /><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+        </svg>
+       </div>
+       <div class="contact-item-text">
+        <div class="clabel">
+         Email
+        </div>
+        <div class="cvalue" id="contactEmailDisplay">
+         avinash.ekhande@email.com
+        </div>
+       </div>
+      </div>
+      <div class="contact-item">
+       <div class="contact-icon">
+        <svg width="20" height="20" viewbox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2">
+         <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" /><circle cx="12" cy="10" r="3" />
+        </svg>
+       </div>
+       <div class="contact-item-text">
+        <div class="clabel">
+         Location
+        </div>
+        <div class="cvalue">
+         Maharashtra, India
+        </div>
+       </div>
+      </div>
+      <div class="contact-item">
+       <div class="contact-icon">
+        <svg width="20" height="20" viewbox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2">
+         <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+        </svg>
+       </div>
+       <div class="contact-item-text">
+        <div class="clabel">
+         Availability
+        </div>
+        <div class="cvalue">
+         Open for Projects
+        </div>
+       </div>
+      </div>
+     </div>
+     <form class="contact-form" id="contactForm">
+      <div class="form-group">
+       <label for="cf-name">Full Name</label><input type="text" id="cf-name" placeholder="Your name" required>
+      </div>
+      <div class="form-group">
+       <label for="cf-email">Email Address</label><input type="email" id="cf-email" placeholder="you@example.com" required>
+      </div>
+      <div class="form-group">
+       <label for="cf-msg">Message</label><textarea id="cf-msg" placeholder="How can we collaborate?" required></textarea>
+      </div><button type="submit" class="form-submit">Send Message</button>
+     </form>
+    </div>
+   </div>
+  </section><!-- FOOTER -->
+  <footer class="footer">
+   <div class="footer-logo">
+    Avinash<span>.</span>Ekhande
+   </div>
+   <p>© 2024 — Crafted with purpose for rural India.</p>
+  </footer>
+  <div class="toast" id="toast"></div>
+  <script>
+const defaultConfig = {
+  hero_name: 'Avinash Ekhande',
+  hero_role: 'Senior Rural Development Professional — Tribal Livelihoods | FPO Specialist | NRM Expert',
+  hero_tagline: 'Tribal Livelihoods | FPO Specialist | NRM Expert',
+  about_text: 'With over 15 years of grassroots experience in tribal livelihoods, Farmer Producer Organizations, and natural resource management across rural Maharashtra, I bridge the gap between policy frameworks and on-ground impact. My work has directly touched 200+ FPOs and facilitated over ₹12 crore in sustainable development portfolios.',
+  contact_email: 'avinash.ekhande@email.com',
+  background_color: '#f8fafc',
+  surface_color: '#ffffff',
+  text_color: '#0f172a',
+  primary_action_color: '#2563eb',
+  secondary_action_color: '#64748b',
+  font_family: 'Cormorant Garamond',
+  font_size: 16
+};
+
+function applyConfig(c) {
+  // Name
+  const names = (c.hero_name || defaultConfig.hero_name).split(' ');
+  const nameEl = document.getElementById('heroName');
+  nameEl.innerHTML = names.map(n => `<span class="line" style="opacity:1;transform:none">${n}</span>`).join('');
+  document.getElementById('cardName').textContent = c.hero_name || defaultConfig.hero_name;
+  const initials = names.map(n => n[0]).join('').substring(0, 2).toUpperCase();
+  document.getElementById('profileAvatar').textContent = initials;
+
+  // Role
+  document.getElementById('heroRole').textContent = c.hero_role || defaultConfig.hero_role;
+  document.getElementById('cardRole').textContent = c.hero_role || defaultConfig.hero_role;
+
+  // About
+  document.getElementById('aboutText').textContent = c.about_text || defaultConfig.about_text;
+
+  // Contact
+  document.getElementById('contactEmailDisplay').textContent = c.contact_email || defaultConfig.contact_email;
+
+  // Colors
+  const bg = c.background_color || defaultConfig.background_color;
+  const surface = c.surface_color || defaultConfig.surface_color;
+  const txt = c.text_color || defaultConfig.text_color;
+  const primary = c.primary_action_color || defaultConfig.primary_action_color;
+  const secondary = c.secondary_action_color || defaultConfig.secondary_action_color;
+
+  document.body.style.background = bg;
+  document.body.style.color = txt;
+
+  document.querySelectorAll('.section-title, .hero-name, .nav-logo, .footer-logo').forEach(el => el.style.color = txt);
+  document.querySelectorAll('.section-desc, .hero-role, .timeline-card p, .project-body p, .stat-label, .timeline-card .org').forEach(el => el.style.color = secondary);
+  document.querySelectorAll('.nav-logo span, .footer-logo span, .section-tag, .timeline-year, .stat-num, .project-tag, .hero-badge').forEach(el => el.style.color = primary);
+  document.querySelectorAll('.btn-primary, .nav-cta, .form-submit').forEach(el => el.style.background = `linear-gradient(135deg,${primary},${primary}dd)`);
+  document.querySelectorAll('.profile-avatar').forEach(el => el.style.background = `linear-gradient(135deg,${primary},${primary}cc)`);
+
+  // Fonts
+  const ff = c.font_family || defaultConfig.font_family;
+  const fs = c.font_size || defaultConfig.font_size;
+  document.querySelectorAll('.hero-name,.section-title,.profile-card h3,.timeline-card h4,.project-body h4,.contact-info-card h3,.footer-logo,.nav-logo').forEach(el => {
+    el.style.fontFamily = `${ff}, serif`;
+  });
+  document.querySelectorAll('.section-desc,.hero-role').forEach(el => el.style.fontSize = fs + 'px');
+  document.querySelectorAll('.section-title').forEach(el => el.style.fontSize = (fs * 2.8) + 'px');
+}
+
+window.elementSdk.init({
+  defaultConfig,
+  onConfigChange: async (config) => applyConfig(config),
+  mapToCapabilities: (config) => ({
+    recolorables: [
+      { get: () => config.background_color || defaultConfig.background_color, set: v => { config.background_color = v; window.elementSdk.setConfig({ background_color: v }); }},
+      { get: () => config.surface_color || defaultConfig.surface_color, set: v => { config.surface_color = v; window.elementSdk.setConfig({ surface_color: v }); }},
+      { get: () => config.text_color || defaultConfig.text_color, set: v => { config.text_color = v; window.elementSdk.setConfig({ text_color: v }); }},
+      { get: () => config.primary_action_color || defaultConfig.primary_action_color, set: v => { config.primary_action_color = v; window.elementSdk.setConfig({ primary_action_color: v }); }},
+      { get: () => config.secondary_action_color || defaultConfig.secondary_action_color, set: v => { config.secondary_action_color = v; window.elementSdk.setConfig({ secondary_action_color: v }); }}
+    ],
+    borderables: [],
+    fontEditable: {
+      get: () => config.font_family || defaultConfig.font_family,
+      set: v => { config.font_family = v; window.elementSdk.setConfig({ font_family: v }); }
+    },
+    fontSizeable: {
+      get: () => config.font_size || defaultConfig.font_size,
+      set: v => { config.font_size = v; window.elementSdk.setConfig({ font_size: v }); }
+    }
+  }),
+  mapToEditPanelValues: (config) => new Map([
+    ['hero_name', config.hero_name || defaultConfig.hero_name],
+    ['hero_role', config.hero_role || defaultConfig.hero_role],
+    ['hero_tagline', config.hero_tagline || defaultConfig.hero_tagline],
+    ['about_text', config.about_text || defaultConfig.about_text],
+    ['contact_email', config.contact_email || defaultConfig.contact_email]
+  ])
+});
+
+// Scroll reveal
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }});
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// Navbar scroll
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 30);
+});
+
+// 3D tilt on cards
+document.querySelectorAll('.tilt-card').forEach(card => {
+  card.addEventListener('mousemove', e => {
+    const r = card.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - 0.5;
+    const y = (e.clientY - r.top) / r.height - 0.5;
+    card.style.transform = `perspective(800px) rotateY(${x * 8}deg) rotateX(${-y * 8}deg) translateY(-4px)`;
+  });
+  card.addEventListener('mouseleave', () => { card.style.transform = ''; });
+});
+
+// Form
+document.getElementById('contactForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const t = document.getElementById('toast');
+  t.textContent = '✓ Message sent! Thank you for reaching out.';
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3000);
+  e.target.reset();
+});
+
+// Parallax
+window.addEventListener('scroll', () => {
+  const hero = document.getElementById('heroSection');
+  if (hero) hero.style.transform = `translateY(${window.scrollY * 0.15}px)`;
+});
+</script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9f169a1e56f3444f',t:'MTc3NzA0OTM3NC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
